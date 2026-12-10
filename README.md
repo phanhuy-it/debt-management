@@ -12,8 +12,7 @@ cp .env.example .env
 ```
 
 Trong `.env`, đặt `DATABASE_URL` thành chuỗi kết nối Neon có TLS,
-`APP_PASSWORD` thành mật khẩu dài ít nhất 14 ký tự (khuyến nghị mật khẩu
-ngẫu nhiên dài ít nhất 20 ký tự) và
+`APP_PASSWORD` thành mật khẩu không rỗng (khuyến nghị mật khẩu mạnh, ngẫu nhiên) và
 `FRONTEND_ORIGIN=http://localhost:3000`. Không commit file `.env`.
 
 ```bash
@@ -49,7 +48,6 @@ cùng tên. Bảng `investments` sau đó là bản lưu cũ, không tự đồn
 chỉnh sửa mới. Bảng JSON `debt_app_data` từ backend trước đây không được tự
 động nhập hoặc xóa; hãy sao lưu và đối chiếu dữ liệu trước khi nhập thủ công.
 Backend đọc `.env` khi khởi động, nên cần khởi động lại sau khi đổi mật khẩu.
-Môi trường production yêu cầu mật khẩu ít nhất 20 ký tự.
 
 Xem [DEPLOY.md](./DEPLOY.md) để triển khai frontend và API cùng trên Vercel.
 Các tài liệu Supabase còn lại chỉ mang tính lịch sử.

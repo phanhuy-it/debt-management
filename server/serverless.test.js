@@ -5,7 +5,7 @@ import { test } from 'node:test';
 
 test('serverless handler routes API, checks origin and enforces shared login limit', async () => {
   process.env.DATABASE_URL = 'postgresql://test:test@localhost/test';
-  process.env.APP_PASSWORD = 'test-password-at-least-20-characters';
+  process.env.APP_PASSWORD = 'short';
   process.env.FRONTEND_ORIGIN = 'https://staging.example.test';
   process.env.VERCEL = '1';
   const { default: handler } = await import('../api/auth/session.js');

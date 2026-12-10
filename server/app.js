@@ -6,9 +6,8 @@ import { keys, loadRelationalData, saveRelationalData } from './dataStore.js';
 
 const { DATABASE_URL, APP_PASSWORD, FRONTEND_ORIGIN, NODE_ENV } = process.env;
 const isProduction = NODE_ENV === 'production' || process.env.VERCEL === '1';
-const minPasswordLength = isProduction ? 20 : 14;
-if (!DATABASE_URL || !APP_PASSWORD || APP_PASSWORD.length < minPasswordLength || !FRONTEND_ORIGIN) {
-  throw new Error(`DATABASE_URL, APP_PASSWORD (at least ${minPasswordLength} characters) and FRONTEND_ORIGIN are required`);
+if (!DATABASE_URL || !APP_PASSWORD || !FRONTEND_ORIGIN) {
+  throw new Error('DATABASE_URL, APP_PASSWORD and FRONTEND_ORIGIN are required');
 }
 const frontendOrigin = new URL(FRONTEND_ORIGIN).origin;
 if (isProduction && !frontendOrigin.startsWith('https://')) {
