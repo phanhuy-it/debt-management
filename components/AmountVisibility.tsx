@@ -106,8 +106,8 @@ export const Amount: React.FC<AmountProps> = ({ value, id, className, showToggle
   const display = formatAmount(value, id);
 
   return (
-    <span className={`inline-flex items-center gap-1 align-middle ${className ?? ''}`}>
-      <span>{display}</span>
+    <span className={`amount-display inline-flex flex-wrap items-center gap-1 align-middle ${className ?? ''}`}>
+      <span className="amount-display-value">{display}</span>
       {showToggle && (
         <button
           type="button"
@@ -115,7 +115,7 @@ export const Amount: React.FC<AmountProps> = ({ value, id, className, showToggle
             e.stopPropagation();
             toggleItem(id);
           }}
-          className="p-1 text-slate-400 hover:text-slate-700 hover:bg-slate-100 rounded"
+          className="flex-shrink-0 p-1 text-slate-400 hover:text-slate-700 hover:bg-slate-100 rounded"
           aria-label={hidden ? 'Hiển thị số tiền' : 'Ẩn số tiền'}
         >
           {hidden ? <EyeOff size={14} /> : <Eye size={14} />}

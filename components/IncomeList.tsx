@@ -5,6 +5,7 @@ import { generateUUID } from '../utils/uuid';
 import { Trash2, History, Wallet, Calendar, DollarSign, X, Edit, CheckCircle2, Circle, TrendingUp, Archive, Building2, PlusCircle } from 'lucide-react';
 import { ResponsiveContainer, BarChart, Bar, XAxis, YAxis, CartesianGrid, Tooltip } from 'recharts';
 import { Amount } from './AmountVisibility';
+import { DatePicker, MonthlyDayPicker } from './DatePicker';
 import { BhxhRoundingMode, calculateBhxhOneTimeEstimate } from '../utils/bhxhUtils';
 
 interface IncomeListProps {
@@ -1356,7 +1357,7 @@ const IncomeList: React.FC<IncomeListProps> = ({
           </div>
           <div>
             <label className="block text-xs font-medium text-slate-600 mb-1">Ngày nhận</label>
-            <input
+            <DatePicker
               type="date"
               className="w-full px-3 py-2 border border-slate-300 rounded-lg text-sm"
               value={extraDate}
@@ -1878,7 +1879,7 @@ const IncomeList: React.FC<IncomeListProps> = ({
             <form className="grid grid-cols-1 md:grid-cols-6 gap-3 items-end" onSubmit={handleAddCompanyIncomeRecordSubmit}>
               <div>
                 <label className="block text-xs font-medium text-slate-600 mb-1">Tháng *</label>
-                <input
+                <DatePicker
                   type="month"
                   className="w-full px-3 py-2 border border-slate-300 rounded-lg text-sm"
                   value={recordMonth}
@@ -2238,7 +2239,7 @@ const IncomeList: React.FC<IncomeListProps> = ({
             <form onSubmit={handleEditCompanyIncomeRecordSubmit} className="p-6 space-y-4">
               <div>
                 <label className="block text-sm font-medium text-slate-700 mb-1">Tháng</label>
-                <input
+                <DatePicker
                   required
                   type="month"
                   className="w-full px-3 py-2 border border-slate-300 rounded-lg focus:ring-2 focus:ring-emerald-500 outline-none"
@@ -2440,15 +2441,11 @@ const IncomeList: React.FC<IncomeListProps> = ({
 
               <div>
                 <label className="block text-sm font-medium text-slate-700 mb-1">Ngày nhận tiền hàng tháng</label>
-                <select 
+                <MonthlyDayPicker
                   className="w-full px-3 py-2 border border-slate-300 rounded-lg focus:ring-2 focus:ring-emerald-500 outline-none bg-white"
                   value={editReceivedDate}
-                  onChange={e => setEditReceivedDate(parseInt(e.target.value))}
-                >
-                  {Array.from({length: 31}, (_, i) => i + 1).map(d => (
-                    <option key={d} value={d}>Ngày {d}</option>
-                  ))}
-                </select>
+                  onChange={setEditReceivedDate}
+                />
               </div>
 
               <button type="submit" className="w-full bg-emerald-600 text-white py-3 rounded-xl font-bold hover:bg-emerald-700 transition-transform active:scale-95 shadow-lg shadow-emerald-200">

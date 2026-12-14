@@ -4,6 +4,7 @@ import { formatCurrency } from '../App';
 import { generateUUID } from '../utils/uuid';
 import { Plus, Trash2, History, HandCoins, Calendar, DollarSign, Clock, ArrowDownWideNarrow, ArrowUp01, TrendingDown, X, CheckCircle2, Circle, AlertTriangle, Archive, CheckCheck, Edit } from 'lucide-react';
 import { Amount } from './AmountVisibility';
+import { DatePicker, MonthlyDayPicker } from './DatePicker';
 
 interface LendingListProps {
   lendings: Lending[];
@@ -595,9 +596,9 @@ const LendingList: React.FC<LendingListProps> = ({
                 }, 0);
                 return (
                   <div className="bg-white p-4 rounded-xl border border-slate-200 shadow-sm">
-                    <div className="flex items-center justify-between">
-                      <div className="flex items-center gap-2">
-                        <Calendar size={20} className="text-blue-600" />
+                    <div className="flex flex-wrap items-center justify-between gap-2">
+                      <div className="flex min-w-0 items-center gap-2">
+                        <Calendar size={20} className="flex-shrink-0 text-blue-600" />
                         <span className="text-sm font-medium text-slate-600">Tổng số tiền cho vay - Trả góp</span>
                       </div>
                       <span className="text-xl font-bold text-amber-600">
@@ -614,9 +615,9 @@ const LendingList: React.FC<LendingListProps> = ({
                 }, 0);
                 return (
                   <div className="bg-white p-4 rounded-xl border border-slate-200 shadow-sm">
-                    <div className="flex items-center justify-between">
-                      <div className="flex items-center gap-2">
-                        <HandCoins size={20} className="text-purple-600" />
+                    <div className="flex flex-wrap items-center justify-between gap-2">
+                      <div className="flex min-w-0 items-center gap-2">
+                        <HandCoins size={20} className="flex-shrink-0 text-purple-600" />
                         <span className="text-sm font-medium text-slate-600">Tổng số tiền cho vay - Khác</span>
                       </div>
                       <span className="text-xl font-bold text-amber-600">
@@ -957,7 +958,7 @@ const LendingList: React.FC<LendingListProps> = ({
 
               <div>
                 <label className="block text-sm font-medium text-slate-700 mb-1">Ngày cho vay</label>
-                <input required type="date" className="w-full px-3 py-2 border border-slate-300 rounded-lg focus:ring-2 focus:ring-amber-500 outline-none" value={editStartDate} onChange={e => setEditStartDate(e.target.value)} />
+                <DatePicker required type="date" className="w-full px-3 py-2 border border-slate-300 rounded-lg focus:ring-2 focus:ring-amber-500 outline-none" value={editStartDate} onChange={e => setEditStartDate(e.target.value)} />
               </div>
 
               <div className="bg-amber-50 p-3 rounded-lg border border-amber-200">
@@ -973,15 +974,11 @@ const LendingList: React.FC<LendingListProps> = ({
                     <>
                       <div>
                         <label className="block text-sm font-medium text-slate-700 mb-1">Ngày nhận tiền hàng tháng</label>
-                        <select 
+                        <MonthlyDayPicker
                           className="w-full px-3 py-2 border border-slate-300 rounded-lg focus:ring-2 focus:ring-amber-500 outline-none bg-white"
                           value={editMonthlyDueDate}
-                          onChange={e => setEditMonthlyDueDate(parseInt(e.target.value))}
-                        >
-                          {Array.from({length: 31}, (_, i) => i + 1).map(d => (
-                            <option key={d} value={d}>Ngày {d}</option>
-                          ))}
-                        </select>
+                          onChange={setEditMonthlyDueDate}
+                        />
                       </div>
                       <div>
                         <label className="block text-sm font-medium text-slate-700 mb-1">

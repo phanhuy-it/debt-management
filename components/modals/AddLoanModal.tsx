@@ -3,6 +3,7 @@ import { X } from 'lucide-react';
 import { LoanType } from '../../types';
 import { formatCurrency } from '../../utils/constants';
 import { getTodayISO } from '../../utils/constants';
+import { DatePicker, MonthlyDayPicker } from '../DatePicker';
 
 interface AddLoanModalProps {
   isOpen: boolean;
@@ -163,7 +164,7 @@ const AddLoanModal: React.FC<AddLoanModalProps> = ({ isOpen, onClose, onSubmit }
               <div className="grid grid-cols-1 gap-4">
                 <div>
                   <label className="block text-sm font-medium text-slate-700 mb-1">Ngày vay / Giải ngân</label>
-                  <input
+                  <DatePicker
                     required
                     type="date"
                     className="w-full px-3 py-2 border border-slate-300 rounded-lg focus:ring-2 focus:ring-emerald-500 outline-none bg-white"
@@ -173,7 +174,7 @@ const AddLoanModal: React.FC<AddLoanModalProps> = ({ isOpen, onClose, onSubmit }
                 </div>
                 <div>
                   <label className="block text-sm font-medium text-slate-700 mb-1">Kỳ thanh toán đầu tiên (Tháng/Năm)</label>
-                  <input
+                  <DatePicker
                     required
                     type="month"
                     className="w-full px-3 py-2 border border-slate-300 rounded-lg focus:ring-2 focus:ring-emerald-500 outline-none bg-white"
@@ -261,22 +262,18 @@ const AddLoanModal: React.FC<AddLoanModalProps> = ({ isOpen, onClose, onSubmit }
               
               <div>
                 <label className="block text-sm font-medium text-slate-700 mb-1">Ngày thanh toán hàng tháng</label>
-                <select 
+                <MonthlyDayPicker
                   className="w-full px-3 py-2 border border-slate-300 rounded-lg focus:ring-2 focus:ring-emerald-500 outline-none bg-white"
                   value={newMonthlyDueDate}
-                  onChange={e => setNewMonthlyDueDate(parseInt(e.target.value))}
-                >
-                  {Array.from({length: 31}, (_, i) => i + 1).map(d => (
-                    <option key={d} value={d}>Ngày {d}</option>
-                  ))}
-                </select>
+                  onChange={setNewMonthlyDueDate}
+                />
               </div>
 
               {!newInterestOnly && (
                 <div className="pt-2">
-                  <div className="flex justify-between items-center text-sm font-medium text-slate-600 bg-slate-100 p-3 rounded-lg">
+                  <div className="flex flex-wrap justify-between items-center gap-2 text-sm font-medium text-slate-600 bg-slate-100 p-3 rounded-lg">
                     <span>Tổng dự tính:</span>
-                    <span className="text-emerald-600 font-bold text-lg">{formatCurrency(previewBankTotal)}</span>
+                    <span className="min-w-0 max-w-full [overflow-wrap:anywhere] text-emerald-600 font-bold text-lg">{formatCurrency(previewBankTotal)}</span>
                   </div>
                   <p className="text-xs text-slate-400 mt-1 text-center">*Tổng = Tiền trả hàng tháng x Số tháng</p>
                 </div>
@@ -284,9 +281,9 @@ const AddLoanModal: React.FC<AddLoanModalProps> = ({ isOpen, onClose, onSubmit }
 
               {newInterestOnly && (
                 <div className="pt-2">
-                  <div className="flex justify-between items-center text-sm font-medium text-slate-600 bg-amber-50 border border-amber-200 p-3 rounded-lg">
+                  <div className="flex flex-wrap justify-between items-center gap-2 text-sm font-medium text-slate-600 bg-amber-50 border border-amber-200 p-3 rounded-lg">
                     <span>Số tiền gốc:</span>
-                    <span className="text-amber-700 font-bold text-lg">{formatCurrency(parseFloat(newAmount) || 0)}</span>
+                    <span className="min-w-0 max-w-full [overflow-wrap:anywhere] text-amber-700 font-bold text-lg">{formatCurrency(parseFloat(newAmount) || 0)}</span>
                   </div>
                   <p className="text-xs text-amber-700 mt-1 text-center">*Khoản vay này chỉ trả lãi, gốc không giảm theo thời gian</p>
                 </div>
@@ -310,7 +307,7 @@ const AddLoanModal: React.FC<AddLoanModalProps> = ({ isOpen, onClose, onSubmit }
               </div>
               <div>
                 <label className="block text-sm font-medium text-slate-700 mb-1">Ngày vay</label>
-                <input 
+                <DatePicker
                   required 
                   type="date" 
                   className="w-full px-3 py-2 border border-slate-300 rounded-lg focus:ring-2 focus:ring-emerald-500 outline-none" 

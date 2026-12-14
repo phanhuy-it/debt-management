@@ -30,6 +30,18 @@ button {
   -webkit-tap-highlight-color: transparent;
 }
 
+.amount-display {
+  min-width: 0;
+  max-width: 100%;
+  white-space: normal;
+}
+
+.amount-display-value {
+  min-width: 0;
+  max-width: 100%;
+  overflow-wrap: anywhere;
+}
+
 .app-shell {
   min-height: 100vh;
   background:

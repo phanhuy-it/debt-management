@@ -4,6 +4,7 @@ import { formatCurrency } from '../App';
 import { generateUUID } from '../utils/uuid';
 import { Plus, Trash2, History, TrendingUp, TrendingDown, Calendar, DollarSign, X, Archive, CheckCheck, Edit2 } from 'lucide-react';
 import { Amount } from './AmountVisibility';
+import { DatePicker } from './DatePicker';
 
 interface InvestmentListProps {
   accounts: InvestmentAccount[];
@@ -621,7 +622,7 @@ const InvestmentList: React.FC<InvestmentListProps> = ({
                 <label className="block text-sm font-medium text-slate-700 mb-1">
                   Ngày mở khoản đầu tư (Tùy chọn)
                 </label>
-                <input 
+                <DatePicker
                   type="date" 
                   className="w-full px-3 py-2 border border-slate-300 rounded-lg focus:ring-2 focus:ring-emerald-500 outline-none" 
                   value={accountStartDate} 
@@ -633,7 +634,7 @@ const InvestmentList: React.FC<InvestmentListProps> = ({
                 <label className="block text-sm font-medium text-slate-700 mb-1">
                   Ngày kết thúc (Tùy chọn)
                 </label>
-                <input 
+                <DatePicker
                   type="date" 
                   className="w-full px-3 py-2 border border-slate-300 rounded-lg focus:ring-2 focus:ring-emerald-500 outline-none" 
                   value={accountEndDate} 
@@ -754,7 +755,7 @@ const InvestmentList: React.FC<InvestmentListProps> = ({
                 <label className="block text-sm font-medium text-slate-700 mb-1">
                   Ngày giao dịch *
                 </label>
-                <input 
+                <DatePicker
                   required 
                   type="date" 
                   className="w-full px-3 py-2 border border-slate-300 rounded-lg focus:ring-2 focus:ring-emerald-500 outline-none" 

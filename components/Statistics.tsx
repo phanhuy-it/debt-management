@@ -353,7 +353,7 @@ const Statistics: React.FC<StatisticsProps> = ({ loans, creditCards, fixedExpens
             </div>
             <div className="flex flex-col justify-center gap-4">
               {monthlyStats.expensesByType.map((item, index) => (
-                <div key={index} className="flex items-center justify-between p-3 bg-slate-50 rounded-lg">
+                <div key={index} className="flex flex-wrap items-center justify-between gap-2 p-3 bg-slate-50 rounded-lg">
                   <div className="flex items-center gap-3">
                     <div
                       className="w-4 h-4 rounded-full"

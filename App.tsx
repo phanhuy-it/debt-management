@@ -21,6 +21,7 @@ import { useDataManagement } from './hooks/useDataManagement';
 import { useModals } from './hooks/useModals';
 import { formatCurrency } from './utils/constants';
 import AddLoanModal from './components/modals/AddLoanModal';
+import { DatePicker, MonthlyDayPicker } from './components/DatePicker';
 
 // Re-export for backward compatibility
 export { formatCurrency };
@@ -1195,22 +1196,18 @@ function AppContent({ handleLogout, onLoadingChange }: AppContentProps) {
 
               <div>
                 <label className="block text-sm font-medium text-slate-700 mb-1">Ngày đến hạn thanh toán hàng tháng</label>
-                <select 
+                <MonthlyDayPicker
                   className="w-full px-3 py-2 border border-slate-300 rounded-lg focus:ring-2 focus:ring-indigo-500 outline-none bg-white"
                   value={cardDueDate}
-                  onChange={e => setCardDueDate(parseInt(e.target.value))}
-                >
-                  {Array.from({length: 31}, (_, i) => i + 1).map(d => (
-                    <option key={d} value={d}>Ngày {d}</option>
-                  ))}
-                </select>
+                  onChange={setCardDueDate}
+                />
               </div>
 
               {cardLimit && cardDebt && (
                 <div className="bg-indigo-50 border border-indigo-200 rounded-lg p-3">
                   <div className="text-sm text-indigo-800">
                     <div className="font-semibold mb-1">Thông tin tính toán:</div>
-                    <div>Hạn mức khả dụng: <span className="font-bold">{formatCurrency(Math.max(0, parseFloat(cardLimit) - parseFloat(cardDebt)))}</span></div>
+                    <div className="[overflow-wrap:anywhere]">Hạn mức khả dụng: <span className="font-bold">{formatCurrency(Math.max(0, parseFloat(cardLimit) - parseFloat(cardDebt)))}</span></div>
                     {parseFloat(cardLimit) > 0 && (
                       <div className="mt-1">Tỷ lệ sử dụng: <span className="font-bold">{Math.round((parseFloat(cardDebt) / parseFloat(cardLimit)) * 100)}%</span></div>
                     )}
@@ -1259,15 +1256,11 @@ function AppContent({ handleLogout, onLoadingChange }: AppContentProps) {
 
               <div>
                 <label className="block text-sm font-medium text-slate-700 mb-1">Ngày thanh toán hàng tháng</label>
-                <select 
+                <MonthlyDayPicker
                   className="w-full px-3 py-2 border border-slate-300 rounded-lg focus:ring-2 focus:ring-purple-500 outline-none bg-white"
                   value={expenseDueDate}
-                  onChange={e => setExpenseDueDate(parseInt(e.target.value))}
-                >
-                  {Array.from({length: 31}, (_, i) => i + 1).map(d => (
-                    <option key={d} value={d}>Ngày {d}</option>
-                  ))}
-                </select>
+                  onChange={setExpenseDueDate}
+                />
               </div>
 
               <button type="submit" className="w-full bg-purple-600 text-white py-3 rounded-xl font-bold hover:bg-purple-700 transition-transform active:scale-95 shadow-lg shadow-purple-200">
@@ -1311,7 +1304,7 @@ function AppContent({ handleLogout, onLoadingChange }: AppContentProps) {
 
               <div>
                 <label className="block text-sm font-medium text-slate-700 mb-1">Ngày cho vay</label>
-                <input required type="date" className="w-full px-3 py-2 border border-slate-300 rounded-lg focus:ring-2 focus:ring-amber-500 outline-none" value={lendingStartDate} onChange={e => setLendingStartDate(e.target.value)} />
+                <DatePicker required type="date" className="w-full px-3 py-2 border border-slate-300 rounded-lg focus:ring-2 focus:ring-amber-500 outline-none" value={lendingStartDate} onChange={e => setLendingStartDate(e.target.value)} />
               </div>
 
               <div className="bg-amber-50 p-3 rounded-lg border border-amber-200">
@@ -1327,15 +1320,11 @@ function AppContent({ handleLogout, onLoadingChange }: AppContentProps) {
                     <>
                       <div>
                         <label className="block text-sm font-medium text-slate-700 mb-1">Ngày nhận tiền hàng tháng</label>
-                        <select 
+                        <MonthlyDayPicker
                           className="w-full px-3 py-2 border border-slate-300 rounded-lg focus:ring-2 focus:ring-amber-500 outline-none bg-white"
                           value={lendingMonthlyDueDate}
-                          onChange={e => setLendingMonthlyDueDate(parseInt(e.target.value))}
-                        >
-                          {Array.from({length: 31}, (_, i) => i + 1).map(d => (
-                            <option key={d} value={d}>Ngày {d}</option>
-                          ))}
-                        </select>
+                          onChange={setLendingMonthlyDueDate}
+                        />
                       </div>
                       <div>
                         <label className="block text-sm font-medium text-slate-700 mb-1">
@@ -1405,15 +1394,11 @@ function AppContent({ handleLogout, onLoadingChange }: AppContentProps) {
 
               <div>
                 <label className="block text-sm font-medium text-slate-700 mb-1">Ngày nhận tiền hàng tháng</label>
-                <select 
+                <MonthlyDayPicker
                   className="w-full px-3 py-2 border border-slate-300 rounded-lg focus:ring-2 focus:ring-emerald-500 outline-none bg-white"
                   value={incomeReceivedDate}
-                  onChange={e => setIncomeReceivedDate(parseInt(e.target.value))}
-                >
-                  {Array.from({length: 31}, (_, i) => i + 1).map(d => (
-                    <option key={d} value={d}>Ngày {d}</option>
-                  ))}
-                </select>
+                  onChange={setIncomeReceivedDate}
+                />
               </div>
 
               <button type="submit" className="w-full bg-emerald-600 text-white py-3 rounded-xl font-bold hover:bg-emerald-700 transition-transform active:scale-95 shadow-lg shadow-emerald-200">

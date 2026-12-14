@@ -6,6 +6,7 @@ import { isBorrowPayment } from '../utils/constants';
 import { isCurrentMonthPaid as checkCurrentMonthPaid, formatDate, isLoanPaymentDueInMonth, getLoanFirstPaymentMonthStart } from '../utils/dateUtils';
 import { Plus, Trash2, History, Banknote, User, Calendar, DollarSign, Clock, ArrowUpDown, ArrowDownWideNarrow, ArrowUp01, TrendingUp, X, CheckCircle2, Circle, AlertTriangle, Edit2, Archive, CheckCheck, Smartphone, ArrowRightLeft } from 'lucide-react';
 import { Amount } from './AmountVisibility';
+import { DatePicker } from './DatePicker';
 
 interface LoanListProps {
   loans: Loan[];
@@ -990,9 +991,9 @@ const LoanList: React.FC<LoanListProps> = ({ loans, onDeleteLoan, onAddPayment, 
             }, 0);
             return (
               <div className="bg-white p-4 rounded-xl border border-slate-200 shadow-sm">
-                <div className="flex items-center justify-between">
-                  <div className="flex items-center gap-2">
-                    <Banknote size={20} className="text-blue-600" />
+                <div className="flex flex-wrap items-center justify-between gap-2">
+                  <div className="flex min-w-0 items-center gap-2">
+                    <Banknote size={20} className="flex-shrink-0 text-blue-600" />
                     <span className="text-sm font-medium text-slate-600">Tổng dư nợ còn lại - Ngân hàng</span>
                   </div>
                   <span className="text-xl font-bold text-red-600">
@@ -1010,9 +1011,9 @@ const LoanList: React.FC<LoanListProps> = ({ loans, onDeleteLoan, onAddPayment, 
             }, 0);
             return (
               <div className="bg-white p-4 rounded-xl border border-slate-200 shadow-sm">
-                <div className="flex items-center justify-between">
-                  <div className="flex items-center gap-2">
-                    <Smartphone size={20} className="text-green-600" />
+                <div className="flex flex-wrap items-center justify-between gap-2">
+                  <div className="flex min-w-0 items-center gap-2">
+                    <Smartphone size={20} className="flex-shrink-0 text-green-600" />
                     <span className="text-sm font-medium text-slate-600">Tổng dư nợ còn lại - App</span>
                   </div>
                   <span className="text-xl font-bold text-red-600">
@@ -1030,9 +1031,9 @@ const LoanList: React.FC<LoanListProps> = ({ loans, onDeleteLoan, onAddPayment, 
             }, 0);
             return (
               <div className="bg-white p-4 rounded-xl border border-slate-200 shadow-sm">
-                <div className="flex items-center justify-between">
-                  <div className="flex items-center gap-2">
-                    <User size={20} className="text-purple-600" />
+                <div className="flex flex-wrap items-center justify-between gap-2">
+                  <div className="flex min-w-0 items-center gap-2">
+                    <User size={20} className="flex-shrink-0 text-purple-600" />
                     <span className="text-sm font-medium text-slate-600">Tổng dư nợ còn lại - Người thân</span>
                   </div>
                   <span className="text-xl font-bold text-red-600">
@@ -1446,7 +1447,7 @@ const LoanList: React.FC<LoanListProps> = ({ loans, onDeleteLoan, onAddPayment, 
                 </div>
                 <div>
                   <label className="block text-sm font-medium text-slate-700 mb-2">Kỳ thanh toán đầu tiên (Tháng/Năm)</label>
-                  <input
+                  <DatePicker
                     type="month"
                     value={editFirstPaymentMonthYear}
                     onChange={(e) => setEditFirstPaymentMonthYear(e.target.value)}

@@ -4,6 +4,7 @@ import { Loan, LoanType, LoanStatus } from '../types';
 import { Calendar, Wallet, TrendingDown, CheckCircle2, X, Plus, Trash2, Pencil, GripVertical, ArrowDownAZ, ArrowUpAZ } from 'lucide-react';
 import { generateUUID } from '../utils/uuid';
 import { Amount, useAmountVisibility } from './AmountVisibility';
+import { DatePicker } from './DatePicker';
 
 interface PaymentRoadmapProps {
   loans: Loan[];
@@ -697,7 +698,7 @@ const PaymentRoadmap: React.FC<PaymentRoadmapProps> = ({ loans }) => {
                       </span>
                       <span className="text-slate-700 truncate">{p.name}</span>
                     </span>
-                    <span className="flex items-center gap-2 shrink-0">
+                    <span className="flex min-w-0 max-w-full items-center gap-2">
                       <span className="font-medium text-amber-700">
                         <Amount value={p.amount} id={`roadmap-additional-${p.id}`} />
                       </span>
@@ -742,7 +743,7 @@ const PaymentRoadmap: React.FC<PaymentRoadmapProps> = ({ loans }) => {
                 </option>
               ))}
           </select>
-          <input
+          <DatePicker
             type="month"
             className="border border-slate-300 rounded-lg px-3 py-2 text-sm"
             value={newSettlementMonthYear}
@@ -969,7 +970,7 @@ const PaymentRoadmap: React.FC<PaymentRoadmapProps> = ({ loans }) => {
             </div>
             <div>
               <label className="block text-xs text-slate-600 mb-1">Tháng bắt đầu thanh toán</label>
-              <input
+              <DatePicker
                 type="month"
                 className="w-full border border-slate-300 rounded-lg px-3 py-2 text-sm"
                 value={newSimulatedLoan.startMonthYear}

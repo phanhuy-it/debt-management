@@ -4,6 +4,7 @@ import { formatCurrency } from '../App';
 import { generateUUID } from '../utils/uuid';
 import { Trash2, History, Home, Calendar, DollarSign, X, Edit, CheckCircle2, Circle } from 'lucide-react';
 import { Amount } from './AmountVisibility';
+import { MonthlyDayPicker } from './DatePicker';
 
 interface FixedExpenseListProps {
   fixedExpenses: FixedExpense[];
@@ -353,15 +354,11 @@ const FixedExpenseList: React.FC<FixedExpenseListProps> = ({
 
               <div>
                 <label className="block text-sm font-medium text-slate-700 mb-1">Ngày thanh toán hàng tháng</label>
-                <select 
+                <MonthlyDayPicker
                   className="w-full px-3 py-2 border border-slate-300 rounded-lg focus:ring-2 focus:ring-purple-500 outline-none bg-white"
                   value={editDueDate}
-                  onChange={e => setEditDueDate(parseInt(e.target.value))}
-                >
-                  {Array.from({length: 31}, (_, i) => i + 1).map(d => (
-                    <option key={d} value={d}>Ngày {d}</option>
-                  ))}
-                </select>
+                  onChange={setEditDueDate}
+                />
               </div>
 
               <button type="submit" className="w-full bg-purple-600 text-white py-3 rounded-xl font-bold hover:bg-purple-700 transition-transform active:scale-95 shadow-lg shadow-purple-200">

@@ -4,6 +4,7 @@ import { formatCurrency } from '../App';
 import { generateUUID } from '../utils/uuid';
 import { Trash2, History, CreditCard as CreditCardIcon, Calendar, DollarSign, TrendingDown, X, AlertTriangle, Edit } from 'lucide-react';
 import { Amount } from './AmountVisibility';
+import { MonthlyDayPicker } from './DatePicker';
 
 interface CreditCardListProps {
   creditCards: CreditCard[];
@@ -518,15 +519,11 @@ const CreditCardList: React.FC<CreditCardListProps> = ({
 
               <div>
                 <label className="block text-sm font-medium text-slate-700 mb-1">Ngày đến hạn thanh toán hàng tháng</label>
-                <select 
+                <MonthlyDayPicker
                   className="w-full px-3 py-2 border border-slate-300 rounded-lg focus:ring-2 focus:ring-indigo-500 outline-none bg-white"
                   value={editDueDate}
-                  onChange={e => setEditDueDate(parseInt(e.target.value))}
-                >
-                  {Array.from({length: 31}, (_, i) => i + 1).map(d => (
-                    <option key={d} value={d}>Ngày {d}</option>
-                  ))}
-                </select>
+                  onChange={setEditDueDate}
+                />
               </div>
 
               {editLimit && editDebt && (
