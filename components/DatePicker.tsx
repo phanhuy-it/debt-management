@@ -4,17 +4,7 @@ type DatePickerProps = Omit<React.ComponentPropsWithoutRef<'input'>, 'type'> & {
   type: 'date' | 'month';
 };
 
-export const DatePicker: React.FC<DatePickerProps> = ({ onClick, ...props }) => (
-  <input
-    {...props}
-    onClick={event => {
-      onClick?.(event);
-      if (!event.defaultPrevented && !event.currentTarget.disabled && !event.currentTarget.readOnly) {
-        event.currentTarget.showPicker?.();
-      }
-    }}
-  />
-);
+export const DatePicker: React.FC<DatePickerProps> = props => <input {...props} />;
 
 interface MonthlyDayPickerProps {
   value: number;
